@@ -45,14 +45,6 @@ npm run dev               # Starts on http://localhost:5173
 
 ---
 
-## 🔑 Demo Credentials
-
-| Role    | Email              | Password    |
-|---------|--------------------|-------------|
-| Teaacher| rati@gmail.com     | 123         |
-| Guide   | shreyas@gmail.com  | 123         |
-| Student | 0818CS22110         | 123        |
-
 
 ---
 
