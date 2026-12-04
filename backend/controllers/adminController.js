@@ -1898,7 +1898,7 @@ const downloadTeacherTemplate = async (req, res) => {
     if (format === 'csv') {
       const csv = 'Faculty ID,Name,Email,Department,Year,Section,Expertise\nFAC001,Rahul Sharma,rahul@gmail.com,CSE,3,1,"Java, DSA"\n';
       res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', 'attachment; filename="ProjX_Teacher_Import_Template.csv"');
+      res.setHeader('Content-Disposition', 'attachment; filename="CollabX_Teacher_Import_Template.csv"');
       return res.status(200).send(csv);
     }
 
@@ -1909,7 +1909,7 @@ const downloadTeacherTemplate = async (req, res) => {
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    res.setHeader('Content-Disposition', 'attachment; filename="ProjX_Teacher_Import_Template.xlsx"');
+    res.setHeader('Content-Disposition', 'attachment; filename="CollabX_Teacher_Import_Template.xlsx"');
     res.status(200).send(buffer);
   } catch (error) {
     console.error('Download Teacher Template Error:', error);

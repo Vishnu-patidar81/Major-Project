@@ -215,7 +215,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
         {!collapsed && (
           <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-800">
-            <p className="text-xs text-gray-400 dark:text-gray-500">ProjX v1.0.0</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500">CollabX v1.0.0</p>
           </div>
         )}
       </aside>

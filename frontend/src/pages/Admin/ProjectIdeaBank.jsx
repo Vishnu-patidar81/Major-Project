@@ -94,7 +94,7 @@ export default function ProjectIdeaBank() {
       const url = URL.createObjectURL(res.data)
       const a = document.createElement('a')
       a.href = url
-      a.download = 'ProjX_Project_Ideas_Template.xlsx'
+      a.download = 'CollabX_Project_Ideas_Template.xlsx'
       a.click()
       URL.revokeObjectURL(url)
     } catch {

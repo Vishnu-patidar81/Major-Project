@@ -2,9 +2,9 @@
 
 ## 4.1 Front-End Technology
 
-The ProjX frontend (`frontend/`) is a Single Page Application (SPA) built with modern React tooling:
+The CollabX frontend (`frontend/`) is a Single Page Application (SPA) built with modern React tooling:
 
-| Technology | Version (`package.json`) | Purpose & Usage in ProjX |
+| Technology | Version (`package.json`) | Purpose & Usage in CollabX |
 |---|---|---|
 | **React.js** | `^18.3.1` | Component-based UI library powering all role dashboards, forms, modals, and data tables. |
 | **Vite** | `^5.3.1` | Fast ES-module development server (`vite --host`) and production bundler (`vite build` outputting `frontend/dist/`). |
@@ -22,9 +22,9 @@ The ProjX frontend (`frontend/`) is a Single Page Application (SPA) built with m
 
 ## 4.2 Back-End Technology
 
-The ProjX backend (`backend/`) is a modular REST + WebSocket API server (`backend/server.js`):
+The CollabX backend (`backend/`) is a modular REST + WebSocket API server (`backend/server.js`):
 
-| Technology | Version (`package.json`) | Purpose & Usage in ProjX |
+| Technology | Version (`package.json`) | Purpose & Usage in CollabX |
 |---|---|---|
 | **Node.js** | v18+ (verified v22.18.0) | Server-side JavaScript runtime executing the Express API and PDF/Excel processors. |
 | **Express.js** | `^4.19.2` | Web framework mounting 14 modular route groups (`/api/auth`, `/api/groups`, `/api/projects`, `/api/guides`, `/api/meetings`, `/api/evaluations`, `/api/notifications`, `/api/chat`, `/api/admin`, `/api/teacher`, `/api/announcements`, `/api/progress`, `/api/submissions`, `/api/presentations`), global 404, and error handlers. |
@@ -43,7 +43,7 @@ The ProjX backend (`backend/`) is a modular REST + WebSocket API server (`backen
 
 ## 4.3 Database
 
-ProjX uses **MongoDB** (`projx_development` in local development) with **15 Mongoose models** under `backend/models/`. Unlike SQL foreign keys, MongoDB stores `ObjectId` references (`ref`) alongside embedded subdocuments for history and audit trails.
+CollabX uses **MongoDB** (`projx_development` in local development) with **15 Mongoose models** under `backend/models/`. Unlike SQL foreign keys, MongoDB stores `ObjectId` references (`ref`) alongside embedded subdocuments for history and audit trails.
 
 | Model | Purpose | Key Fields | Relationships & Associated Workflow |
 |---|---|---|---|

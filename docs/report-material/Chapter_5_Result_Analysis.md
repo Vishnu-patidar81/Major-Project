@@ -2,9 +2,9 @@
 
 ## 5.1 Comparative Study of Results
 
-To evaluate the effectiveness of ProjX, the implemented platform is compared qualitatively against the traditional manual project management process across all core academic workflows. *(No fabricated runtime benchmarks are claimed; verification results are drawn strictly from executed backend regression suites and frontend production builds.)*
+To evaluate the effectiveness of CollabX, the implemented platform is compared qualitatively against the traditional manual project management process across all core academic workflows. *(No fabricated runtime benchmarks are claimed; verification results are drawn strictly from executed backend regression suites and frontend production builds.)*
 
-| Workflow Dimension | Traditional Manual Process | Implemented ProjX System | Observed Verification Outcome |
+| Workflow Dimension | Traditional Manual Process | Implemented CollabX System | Observed Verification Outcome |
 |---|---|---|---|
 | **Student Data Management** | Disconnected Excel files per section; manual checks for duplicate enrollment numbers or class transfers. | Centralized `User` records scoped by `AcademicYear` & `AcademicClass`, with `.xlsx`/`.csv` template preview import and transfer APIs. | Verified session isolation and duplicate-enrollment rejection in backend scripts. |
 | **Group Formation** | Paper forms; manual verification of classmate eligibility and group size. | Self-service `GroupFormation` filtering eligible classmates by session/class; blocks duplicate memberships. | Enforced at controller and database query levels (`groupController.js`). |
@@ -20,28 +20,28 @@ To evaluate the effectiveness of ProjX, the implemented platform is compared qua
 
 ### DFD Level 0 (Context Diagram)
 
-Level 0 illustrates the external entities (**Admin**, **Teacher**, **Student**, **Guide**) interacting with the centralized **ProjX System** and **MongoDB** data store.
+Level 0 illustrates the external entities (**Admin**, **Teacher**, **Student**, **Guide**) interacting with the centralized **CollabX System** and **MongoDB** data store.
 
 ```mermaid
 flowchart LR
-    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| ProjX(("0.0\nProjX Academic Project\nManagement System"))
-    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| ProjX
-    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| ProjX
-    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| ProjX
+    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| CollabX(("0.0\nProjX Academic Project\nManagement System"))
+    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| CollabX
+    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| CollabX
+    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| CollabX
 
-    ProjX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
-    ProjX -->|Class Rosters, Group Lists, Announcements| Teacher
-    ProjX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
-    ProjX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
+    CollabX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
+    CollabX -->|Class Rosters, Group Lists, Announcements| Teacher
+    CollabX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
+    CollabX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
 
-    ProjX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
+    CollabX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
 ```
 
-**Explanation:** All four user roles authenticate via JWT and exchange structured JSON/multipart requests with the ProjX Express server. ProjX enforces role and ownership rules before persisting or querying documents in MongoDB and returning role-scoped views or Base64 PDFs.
+**Explanation:** All four user roles authenticate via JWT and exchange structured JSON/multipart requests with the CollabX Express server. CollabX enforces role and ownership rules before persisting or querying documents in MongoDB and returning role-scoped views or Base64 PDFs.
 
 ### DFD Level 1 (Detailed Diagram)
 
-Level 1 decomposes ProjX into its core functional processes and MongoDB collections.
+Level 1 decomposes CollabX into its core functional processes and MongoDB collections.
 
 ```mermaid
 flowchart TD
@@ -79,7 +79,7 @@ flowchart TD
 
 ## 5.3 User Interface Diagram
 
-Each role in ProjX accesses a dedicated navigation hierarchy enforced by `ProtectedRoute.jsx` and rendered via `Sidebar.jsx` and `PageLayout.jsx`.
+Each role in CollabX accesses a dedicated navigation hierarchy enforced by `ProtectedRoute.jsx` and rendered via `Sidebar.jsx` and `PageLayout.jsx`.
 
 ```mermaid
 flowchart TD

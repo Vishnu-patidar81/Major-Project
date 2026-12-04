@@ -1,6 +1,6 @@
-# ProjX – Implementation Verification Report
+# CollabX – Implementation Verification Report
 
-This document records what was directly verified in the ProjX codebase (`C:\Users\Vishnu Patidar\Desktop\Major`) during documentation preparation.
+This document records what was directly verified in the CollabX codebase (`C:\Users\Vishnu Patidar\Desktop\Major`) during documentation preparation.
 
 ---
 

@@ -63,9 +63,9 @@ export default function Navbar({ onToggleSidebar }) {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">PX</span>
+                <span className="text-white font-bold text-sm">CX</span>
               </div>
-              <span className="font-bold text-gray-900 dark:text-white text-lg">ProjX</span>
+              <span className="font-bold text-gray-900 dark:text-white text-lg">CollabX</span>
             </Link>
           </div>
 

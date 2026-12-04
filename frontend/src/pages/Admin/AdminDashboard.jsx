@@ -67,7 +67,7 @@ export default function AdminDashboard() {
           <div>
             <h1 className="text-xl font-bold">Admin Dashboard</h1>
             <p className="text-purple-100 text-sm mt-1">
-              {selectedYear ? `Viewing: ${selectedYear.name} (${selectedYear.status})` : 'ProjX System Overview (All Years)'}
+              {selectedYear ? `Viewing: ${selectedYear.name} (${selectedYear.status})` : 'CollabX System Overview (All Years)'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

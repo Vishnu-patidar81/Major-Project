@@ -2,7 +2,7 @@
 
 ## 2.1 Proposed Methodology
 
-ProjX was developed following a structured, modular full-stack engineering methodology designed to ensure clean separation of concerns, strict role-based security, and reliable database persistence. The development lifecycle consisted of the following nine stages:
+CollabX was developed following a structured, modular full-stack engineering methodology designed to ensure clean separation of concerns, strict role-based security, and reliable database persistence. The development lifecycle consisted of the following nine stages:
 
 1. **Requirement Collection:** Functional requirements were gathered around real institutional workflows at IIST, covering Academic Session isolation, Study Year (`1–4`) separation, Class Teacher vs. Guide role separation, Project Idea Bank management, Guide Allocation, Consolidated Meeting Reports, and Milestone-based Evaluation with Admin override.
 2. **System Analysis:** Workflows were decomposed into four role-specific domains (Admin, Teacher, Student, Guide) and mapped to data boundaries. Edge cases—such as submitting a project idea prior to guide assignment, reassigning a guide mid-review, concurrent PDF regeneration, and preserving original Guide marks after Admin overrides—were analyzed prior to implementation.
@@ -27,14 +27,14 @@ When a user interacts with the React frontend in the browser:
 
 ## 2.2 Process Model Adopted
 
-ProjX adopted the **Iterative and Incremental Agile Software Development Model**.
+CollabX adopted the **Iterative and Incremental Agile Software Development Model**.
 
 ### Why Agile Was Selected
 - **Evolving Academic Workflows:** Institutional rules (such as removing Guide consent in favor of direct assignment, separating Teacher and Guide views, simplifying Project Idea Bank fields, and refining PDF report layouts) required rapid iteration without rewriting the entire system.
 - **Early Module Verification:** Delivering working vertical slices (Authentication → Academic Structure → Groups & Ideas → Guide Allocation → Meetings & Progress → Evaluations & Reports) enabled end-to-end verification after each increment.
 - **Reduced Integration Risk:** Continuous integration between React pages and Express/MongoDB endpoints prevented late-stage integration failures.
 
-### Iterative Development Phases Observed in ProjX
+### Iterative Development Phases Observed in CollabX
 1. **Core Foundation:** User authentication (`User`), role middleware, group formation (`Group`), basic meetings (`Meeting`), and initial evaluations (`Evaluation`).
 2. **Academic Structure & Role Separation:** Separation of `AcademicYear` and `AcademicClass`, Teacher class-scoping (`assignedClasses[]`), dual-role Teacher/Guide switching (`isAlsoGuide`), and `accessControl.js` centralization.
 3. **Idea Bank & Guide Allocation Automation:** Simplified 2-field `ProjectIdea` bank with Excel import, direct Guide assignment (removing pending consent delays), domain/capacity-aware auto-allocation (`auto-assign-preview` / `confirm`), and Consolidated Guide Allocation PDF (`GuideAllocationReport`).
@@ -46,9 +46,9 @@ ProjX adopted the **Iterative and Incremental Agile Software Development Model**
 
 ## 2.3 Planning and Scheduling
 
-Because exact calendar dates for earlier development sprints are not stored in the repository commit history, Table 2.1 presents a realistic **estimated** 16-week academic project schedule aligned with the actual modules implemented in ProjX. *(Exact calendar dates: Needs verification against college project diary.)*
+Because exact calendar dates for earlier development sprints are not stored in the repository commit history, Table 2.1 presents a realistic **estimated** 16-week academic project schedule aligned with the actual modules implemented in CollabX. *(Exact calendar dates: Needs verification against college project diary.)*
 
-| Phase | Activity / Module | Estimated Duration | Key Deliverables in ProjX |
+| Phase | Activity / Module | Estimated Duration | Key Deliverables in CollabX |
 |---|---|---|---|
 | **Phase 1** | Requirement Analysis & System Design | Weeks 1–2 *(Estimated)* | Role matrix (Admin, Teacher, Student, Guide), workflow definitions, UI/API planning |
 | **Phase 2** | Database Design | Week 3 *(Estimated)* | 14 Mongoose schemas (`User`, `AcademicYear`, `AcademicClass`, `Group`, `ProjectIdea`, `Meeting`, `Evaluation`, `GradeConfig`, etc.) |

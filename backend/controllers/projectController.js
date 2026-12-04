@@ -324,7 +324,7 @@ const downloadProjectIdeaTemplate = async (req, res) => {
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    res.setHeader('Content-Disposition', 'attachment; filename="ProjX_Project_Ideas_Template.xlsx"');
+    res.setHeader('Content-Disposition', 'attachment; filename="CollabX_Project_Ideas_Template.xlsx"');
     res.status(200).send(buffer);
   } catch (error) {
     console.error('Download Project Idea Template Error:', error);

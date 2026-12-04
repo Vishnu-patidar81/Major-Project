@@ -19,7 +19,7 @@ Engineering institutions running multi-year student project programs require a u
 ## 3.2 Feasibility Study
 
 ### 3.2.1 Technical Feasibility
-ProjX is built entirely on proven, widely supported JavaScript/MERN technologies present in the repository:
+CollabX is built entirely on proven, widely supported JavaScript/MERN technologies present in the repository:
 - **Frontend:** React (`^18.3.1`), Vite (`^5.3.1`), React Router DOM (`^6.24.0`), Tailwind CSS (`^3.4.4`), Axios (`^1.7.2`), `date-fns`, `react-icons`, `react-hot-toast`, and `socket.io-client`.
 - **Backend:** Node.js with Express.js (`^4.19.2`), Mongoose (`^8.4.1`) for MongoDB ODM, and `cors` / `dotenv`.
 - **Authentication & Security:** JSON Web Tokens via `jsonwebtoken` (`^9.0.2`), password hashing via `bcryptjs` (`^2.4.3`), and custom login rate limiting (`rateLimitMiddleware.js`).

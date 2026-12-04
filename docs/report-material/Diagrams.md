@@ -1,6 +1,6 @@
-# ProjX – Report Diagrams (Mermaid Source)
+# CollabX – Report Diagrams (Mermaid Source)
 
-This file consolidates all report-ready Mermaid diagrams for **ProjX – Academic Project Management System**, derived directly from the implemented backend models, controllers, and frontend routes.
+This file consolidates all report-ready Mermaid diagrams for **CollabX – Collaborative Academic Project Management System**, derived directly from the implemented backend models, controllers, and frontend routes.
 
 ---
 
@@ -8,17 +8,17 @@ This file consolidates all report-ready Mermaid diagrams for **ProjX – Academi
 
 ```mermaid
 flowchart LR
-    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| ProjX(("0.0\nProjX Academic Project\nManagement System"))
-    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| ProjX
-    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| ProjX
-    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| ProjX
+    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| CollabX(("0.0\nProjX Academic Project\nManagement System"))
+    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| CollabX
+    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| CollabX
+    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| CollabX
 
-    ProjX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
-    ProjX -->|Class Rosters, Group Lists, Announcements| Teacher
-    ProjX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
-    ProjX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
+    CollabX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
+    CollabX -->|Class Rosters, Group Lists, Announcements| Teacher
+    CollabX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
+    CollabX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
 
-    ProjX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
+    CollabX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
 ```
 
 ---
@@ -204,18 +204,18 @@ sequenceDiagram
     actor Guide
 
     alt Case 1: Submitted Before Guide Assignment
-        Student->>ProjX: POST /api/projects/submit
-        ProjX->>MongoDB: Save projectDetails, projectStatus = "pending"
-        Note over ProjX: No notification sent to Admin or Class Teacher
-        Admin->>ProjX: PUT /api/guides/assign (guideId)
-        ProjX->>MongoDB: Set guide, guideStatus = "accepted"
-        ProjX->>Guide: Notify "Project Idea Awaiting Review" (/guide/approvals)
+        Student->>CollabX: POST /api/projects/submit
+        CollabX->>MongoDB: Save projectDetails, projectStatus = "pending"
+        Note over CollabX: No notification sent to Admin or Class Teacher
+        Admin->>CollabX: PUT /api/guides/assign (guideId)
+        CollabX->>MongoDB: Set guide, guideStatus = "accepted"
+        CollabX->>Guide: Notify "Project Idea Awaiting Review" (/guide/approvals)
     else Case 2: Submitted After Guide Assignment
-        Student->>ProjX: POST /api/projects/submit
-        ProjX->>MongoDB: Save projectDetails, projectStatus = "pending"
-        ProjX->>Guide: Notify "Project Idea Submitted for Review" (/guide/approvals)
+        Student->>CollabX: POST /api/projects/submit
+        CollabX->>MongoDB: Save projectDetails, projectStatus = "pending"
+        CollabX->>Guide: Notify "Project Idea Submitted for Review" (/guide/approvals)
     end
-    Guide->>ProjX: PUT /api/projects/:groupId/approve (or reject)
-    ProjX->>MongoDB: Update projectStatus = "approved" (or "rejected")
-    ProjX->>Student: Notify decision
+    Guide->>CollabX: PUT /api/projects/:groupId/approve (or reject)
+    CollabX->>MongoDB: Update projectStatus = "approved" (or "rejected")
+    CollabX->>Student: Notify decision
 ```

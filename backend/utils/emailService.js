@@ -13,7 +13,8 @@ const getTransporter = async () => {
   if (
     process.env.EMAIL_USER &&
     process.env.EMAIL_PASS &&
-    process.env.EMAIL_USER !== 'projx@example.com'
+    process.env.EMAIL_USER !== 'projx@example.com' &&
+    process.env.EMAIL_USER !== 'collabx@example.com'
   ) {
     return nodemailer.createTransport({
       host: process.env.EMAIL_HOST || 'smtp.gmail.com',
@@ -52,7 +53,7 @@ const sendEmail = async ({ to, subject, html }) => {
     const transporter = await getTransporter();
 
     const info = await transporter.sendMail({
-      from: `"ProjX System" <${process.env.EMAIL_USER || 'noreply@projx.edu'}>`,
+      from: `"CollabX System" <${process.env.EMAIL_USER || 'noreply@collabx.edu'}>`,
       to,
       subject,
       html,

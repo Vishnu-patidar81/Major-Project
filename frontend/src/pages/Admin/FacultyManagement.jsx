@@ -199,7 +199,7 @@ export default function FacultyManagement() {
       const url = URL.createObjectURL(new Blob([data]))
       const a = document.createElement('a')
       a.href = url
-      a.download = `ProjX_Teacher_Import_Template.${format}`
+      a.download = `CollabX_Teacher_Import_Template.${format}`
       a.click()
       URL.revokeObjectURL(url)
     } catch {

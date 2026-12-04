@@ -1,6 +1,6 @@
 
 /**
- * server.js - ProjX Backend Entry Point
+ * server.js - CollabX Backend Entry Point
  * Initializes Express, connects to MongoDB, mounts all API routes,
  * and registers the global error handler.
  */
@@ -60,7 +60,7 @@ app.use('/api/presentations', require('./routes/presentationRoutes'));
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'OK',
-    service: 'ProjX API',
+    service: 'CollabX API',
     timestamp: new Date().toISOString(),
   });
 });
@@ -94,7 +94,7 @@ const startServer = async () => {
     await connectDB();
 
     server.listen(PORT, () => {
-      console.log(`🚀 ProjX Server running on http://localhost:${PORT}`);
+      console.log(`🚀 CollabX Server running on http://localhost:${PORT}`);
       console.log(`📌 Environment: ${process.env.NODE_ENV || 'development'}`);
     });
   } catch (error) {

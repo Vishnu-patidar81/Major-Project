@@ -94,9 +94,9 @@ const sendActivationEmail = async (student, rawToken, derived) => {
   const activationLink = `${baseUrl}/activate-account?token=${rawToken}`;
   await sendEmail({
     to: student.email,
-    subject: 'Activate Your ProjX Student Account',
+    subject: 'Activate Your CollabX Student Account',
     html: `
-      <h2>Welcome to ProjX, ${student.name}</h2>
+      <h2>Welcome to CollabX, ${student.name}</h2>
       <p>Your teacher has registered you for <strong>${derived.className}${derived.section ? ` (Section ${derived.section})` : ''}</strong> (${derived.academicYear}).</p>
       <p>Click the single-use link below within 48 hours to set your password and activate your account:</p>
       <p><a href="${activationLink}">${activationLink}</a></p>
@@ -392,7 +392,7 @@ const downloadStudentTemplate = async (req, res) => {
     if (format === 'csv') {
       const csv = 'Enrollment Number,Name,Email,Department,Year,Section\n0901CS231001,Mohit Sharma,mohit@gmail.com,CSE,3,1\n';
       res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', 'attachment; filename="ProjX_Student_Import_Template.csv"');
+      res.setHeader('Content-Disposition', 'attachment; filename="CollabX_Student_Import_Template.csv"');
       return res.status(200).send(csv);
     }
 
@@ -403,7 +403,7 @@ const downloadStudentTemplate = async (req, res) => {
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    res.setHeader('Content-Disposition', 'attachment; filename="ProjX_Student_Import_Template.xlsx"');
+    res.setHeader('Content-Disposition', 'attachment; filename="CollabX_Student_Import_Template.xlsx"');
     res.status(200).send(buffer);
   } catch (error) {
     console.error('Download Template Error:', error);

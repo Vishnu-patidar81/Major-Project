@@ -363,7 +363,7 @@ const forgotPassword = async (req, res) => {
 
     await sendEmail({
       to: user.email,
-      subject: 'ProjX Password Reset OTP',
+      subject: 'CollabX Password Reset OTP',
       html: `
         <h2>Password Reset Request</h2>
         <p>Your OTP for password reset is: <strong>${otp}</strong></p>

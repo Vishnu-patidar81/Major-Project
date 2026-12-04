@@ -82,7 +82,7 @@ export default function ChangePassword() {
           <h1 className="text-xl font-bold text-gray-900">Change Your Password</h1>
           <p className="text-xs sm:text-sm text-gray-500">
             {user?.name ? `Hello ${user.name}, please ` : 'Please '}
-            set a personal password before accessing your ProjX dashboard.
+            set a personal password before accessing your CollabX dashboard.
           </p>
         </div>
 

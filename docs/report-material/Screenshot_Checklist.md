@@ -1,4 +1,4 @@
-# ProjX – Prototype Screenshot & PDF Capture Checklist
+# CollabX – Prototype Screenshot & PDF Capture Checklist
 
 ## Existing Screenshots Available in `ScreenShots/`
 The following 7 screenshots already exist in the repository (`ScreenShots/`). Verify whether they reflect the latest UI before placing them into the final college report:

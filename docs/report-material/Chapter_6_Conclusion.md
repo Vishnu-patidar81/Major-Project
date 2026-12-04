@@ -2,7 +2,7 @@
 
 ## 6.1 Conclusion
 
-**ProjX – Academic Project Management System** successfully digitizes and unifies the end-to-end engineering project lifecycle for Indore Institute of Science & Technology (IIST), Indore. By replacing fragmented spreadsheets and manual paper logs with a role-based MERN stack platform, ProjX brings structure, accountability, and auditability to every stage of academic project administration.
+**CollabX – Collaborative Academic Project Management System** successfully digitizes and unifies the end-to-end engineering project lifecycle for Indore Institute of Science & Technology (IIST), Indore. By replacing fragmented spreadsheets and manual paper logs with a role-based MERN stack platform, CollabX brings structure, accountability, and auditability to every stage of academic project administration.
 
 Key achievements of the implemented system include:
 - **Strict Role-Based Access Control:** Clear separation between Admin, Class Teacher, Student, and Guide workflows—including dual-mode Teacher/Guide switching (`isAlsoGuide`)—ensures that Class Teachers cannot approve project ideas or evaluate groups unless explicitly assigned as a group's Guide.
@@ -15,7 +15,7 @@ Key achievements of the implemented system include:
 
 ## 6.2 Limitations / Constraints
 
-Based on direct inspection and verification of the ProjX codebase, the following confirmed limitations and constraints currently exist:
+Based on direct inspection and verification of the CollabX codebase, the following confirmed limitations and constraints currently exist:
 
 1. **Legacy Unmounted UI Components:** Two legacy frontend files (`frontend/src/pages/Guide/ConsentForms.jsx` and `frontend/src/pages/Teacher/TeacherReports.jsx`) remain in `frontend/src/pages/` from earlier workflow iterations, though they are not mounted in `App.jsx` active routes.
 2. **Presentation Placeholder in Group Details:** While `PresentationScheduler.jsx` and `PresentationScheduleView.jsx` implement full panel/slot scheduling, Tab 7 (`Presentation`) inside `frontend/src/pages/Admin/GroupDetails.jsx` currently displays a placeholder message rather than embedding the group's assigned presentation slot.
@@ -27,11 +27,11 @@ Based on direct inspection and verification of the ProjX codebase, the following
 
 ## 6.3 Future Work
 
-Building upon the current ProjX architecture, realistic future enhancements (distinct from already implemented features) include:
+Building upon the current CollabX architecture, realistic future enhancements (distinct from already implemented features) include:
 
 1. **Advanced Analytics & Visual Dashboards:** Add interactive charts (e.g., milestone completion trends, department-wise grade distributions, and guide workload heatmaps) using lightweight charting libraries.
 2. **Constraint-Based Guide Allocation Optimization:** Extend the current domain/capacity matching (`auto-assign-preview`) with student preference rankings or multi-criteria optimization.
 3. **Native / Cross-Platform Mobile Application:** Develop a React Native or Progressive Web App (PWA) mobile companion for instant meeting logging and push notifications.
-4. **Institutional ERP & Single Sign-On (SSO) Integration:** Integrate ProjX with IIST / RGPV institutional ERP databases for automated student/faculty synchronization and OAuth2/SSO authentication.
+4. **Institutional ERP & Single Sign-On (SSO) Integration:** Integrate CollabX with IIST / RGPV institutional ERP databases for automated student/faculty synchronization and OAuth2/SSO authentication.
 5. **Automated Plagiarism / Idea Similarity Detection:** Add similarity checking against historical `ProjectIdea` and `Group.projectDetails` records across past Academic Sessions to flag duplicate project topics.
 6. **Group Details Presentation Slot Integration:** Connect Tab 7 of `GroupDetails.jsx` directly to published `PresentationSchedule` slots for that group.

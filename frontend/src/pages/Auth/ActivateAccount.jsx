@@ -53,7 +53,7 @@ export default function ActivateAccount() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-5">
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-50 rounded-xl mb-3">
-            <span className="text-primary-700 font-bold">PX</span>
+            <span className="text-primary-700 font-bold">CX</span>
           </div>
           <h1 className="text-xl font-bold text-gray-900">Activate Student Account</h1>
         </div>

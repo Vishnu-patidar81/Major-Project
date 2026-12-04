@@ -460,7 +460,7 @@ const exportEvaluationsPDF = async (req, res) => {
 
     res.status(200).json({
       pdfBase64,
-      filename: 'ProjX_Evaluations.pdf',
+      filename: 'CollabX_Evaluations.pdf',
     });
   } catch (error) {
     console.error('Export PDF Error:', error);

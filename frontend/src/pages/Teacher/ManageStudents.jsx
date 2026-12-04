@@ -113,7 +113,7 @@ export default function ManageStudents() {
       const url = URL.createObjectURL(res.data)
       const a = document.createElement('a')
       a.href = url
-      a.download = format === 'csv' ? 'ProjX_Student_Import_Template.csv' : 'ProjX_Student_Import_Template.xlsx'
+      a.download = format === 'csv' ? 'CollabX_Student_Import_Template.csv' : 'CollabX_Student_Import_Template.xlsx'
       a.click()
       URL.revokeObjectURL(url)
     } catch {

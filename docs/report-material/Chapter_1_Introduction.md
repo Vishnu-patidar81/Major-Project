@@ -6,7 +6,7 @@ Academic project work is a core component of undergraduate engineering curricula
 
 In traditional academic environments, this multi-month workflow is managed manually through spreadsheets, physical registers, email threads, and ad-hoc messaging groups. Class teachers maintain separate Excel sheets for student lists and group rosters; project ideas are submitted on paper or via generic forms; guide assignments are coordinated manually without automated capacity or domain balancing; meeting logs are maintained in individual word documents; and final marks are compiled manually across multiple faculty evaluators. This fragmented approach leads to data duplication, inconsistent tracking across academic sessions, delayed feedback, and high administrative overhead during result compilation.
 
-To address these challenges, a centralized, role-based web platform is required that unifies the entire academic project lifecycle into a single source of truth. **ProjX – Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application designed specifically for college project administration. ProjX structures institutional operations around distinct **Academic Sessions** (e.g., `2025-26`, `2026-27`) and **Study Years** (`1` to `4`), enforces strict role-based access control across **Admin**, **Teacher / Class Teacher**, **Student**, and **Guide** roles, and automates key deliverables including Consolidated Guide Allocation PDFs, Consolidated Group Meeting Report PDFs, and simplified Final Marks Report PDFs and CSV exports.
+To address these challenges, a centralized, role-based web platform is required that unifies the entire academic project lifecycle into a single source of truth. **CollabX – Collaborative Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application designed specifically for college project administration. CollabX structures institutional operations around distinct **Academic Sessions** (e.g., `2025-26`, `2026-27`) and **Study Years** (`1` to `4`), enforces strict role-based access control across **Admin**, **Teacher / Class Teacher**, **Student**, and **Guide** roles, and automates key deliverables including Consolidated Guide Allocation PDFs, Consolidated Group Meeting Report PDFs, and simplified Final Marks Report PDFs and CSV exports.
 
 ---
 
@@ -25,7 +25,7 @@ Academic departments coordinating minor and major student projects face several 
 
 ## 1.3 Purpose / Objective
 
-The primary objective of **ProjX** is to provide an end-to-end digital platform that streamlines academic project execution, monitoring, and evaluation for engineering institutions. Specifically, ProjX aims to achieve the following objectives:
+The primary objective of **CollabX** is to provide an end-to-end digital platform that streamlines academic project execution, monitoring, and evaluation for engineering institutions. Specifically, CollabX aims to achieve the following objectives:
 
 1. **Centralized Academic Project Management:** Consolidate all project data—sessions, classes, users, groups, ideas, meetings, progress, submissions, and marks—within a single MongoDB-backed system.
 2. **Role-Based Dashboards:** Deliver dedicated interfaces and authorization boundaries for Admin, Teacher (Class Teacher), Student, and Guide users, including dual-view switching for Teachers who also serve as Guides (`isAlsoGuide`).
@@ -42,7 +42,7 @@ The primary objective of **ProjX** is to provide an end-to-end digital platform 
 
 ## 1.4 Solution Approach
 
-ProjX models the complete academic project lifecycle as a structured, chronologically ordered pipeline enforced by backend controllers, Mongoose schemas, and role-based middleware:
+CollabX models the complete academic project lifecycle as a structured, chronologically ordered pipeline enforced by backend controllers, Mongoose schemas, and role-based middleware:
 
 ```
 Admin creates Academic Session
@@ -61,7 +61,7 @@ Admin creates Academic Session
 
 ### Handling Both Cases of Project Idea Submission
 
-ProjX explicitly supports both orderings of Project Idea submission and Guide assignment without losing submissions or notifying the wrong recipient (`backend/controllers/projectController.js` and `backend/controllers/guideController.js`):
+CollabX explicitly supports both orderings of Project Idea submission and Guide assignment without losing submissions or notifying the wrong recipient (`backend/controllers/projectController.js` and `backend/controllers/guideController.js`):
 
 1. **Case 1 – Project Idea Submitted Before Guide Assignment:**
    - A student group submits a project idea (`POST /api/projects/submit`). The group's `projectDetails` and `projectStatus: 'pending'` are saved immediately in the `Group` document.
@@ -78,7 +78,7 @@ If Admin later reassigns the group to a new Guide, the previous Guide immediatel
 
 ## 1.5 Scope of the Project
 
-ProjX defines strict functional boundaries for each of its four user roles (`backend/utils/accessControl.js` and `backend/middleware/roleMiddleware.js`):
+CollabX defines strict functional boundaries for each of its four user roles (`backend/utils/accessControl.js` and `backend/middleware/roleMiddleware.js`):
 
 ### 1. Admin
 - Full institutional oversight across Academic Sessions (`AcademicYear`), Study Years (`1–4`), Classes/Sections (`AcademicClass`), Faculty (`teacher`, `guide`), and Students (`student`).
@@ -104,9 +104,9 @@ ProjX defines strict functional boundaries for each of its four user roles (`bac
 
 ## 1.6 Existing System & Limitations
 
-In the traditional manual workflow, academic project coordination relies on disconnected spreadsheets, paper forms, and informal communication channels. Table 1.1 contrasts the existing manual system against the implemented ProjX system.
+In the traditional manual workflow, academic project coordination relies on disconnected spreadsheets, paper forms, and informal communication channels. Table 1.1 contrasts the existing manual system against the implemented CollabX system.
 
-| Functional Area | Existing Manual System | Proposed & Implemented ProjX System |
+| Functional Area | Existing Manual System | Proposed & Implemented CollabX System |
 |---|---|---|
 | **Student Management** | Maintained in separate class-wise Excel sheets; difficult to track enrollment duplicates, class transfers, or activation status. | Centralized `User` collection scoped by `AcademicYear` and `AcademicClass`; supports Excel/CSV bulk import with preview, duplicate detection, and class transfers. |
 | **Group Formation** | Students submit paper lists or Google Forms; teachers manually verify class/section eligibility and duplicate memberships. | Self-service group formation (`Group`) restricted to eligible classmates in the same academic session and class, preventing duplicate membership. |

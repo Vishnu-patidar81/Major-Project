@@ -1,4 +1,4 @@
-# ProjX – Academic Project Management System
+# CollabX – Collaborative Academic Project Management System
 
 **B.Tech Computer Science & Engineering – Major Project Report Content**  
 **College:** Indore Institute of Science & Technology (IIST), Indore  
@@ -9,7 +9,7 @@
 
 ## ABSTRACT
 
-Academic project management in engineering institutions involves coordinating students, faculty teachers, project guides, and administrators across multi-semester workflows. Traditional spreadsheet and paper-based processes cause fragmented records, misrouted project approvals, unbalanced guide workloads, and error-prone result compilation. **ProjX – Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application engineered to centralize the complete academic project lifecycle. ProjX separates Academic Sessions from Study Years (1–4) and enforces strict role-based access control across Admin, Teacher/Class Teacher, Student, and Guide dashboards, including dual-mode Teacher/Guide switching. Students form class-scoped teams, select topics from an Admin-managed Project Idea Bank or submit custom proposals routed exclusively to their assigned Guide, log chronological meetings compiled into a single Consolidated Meeting Report PDF per group, and upload versioned deliverables. Assigned Guides monitor milestones and submit Entire Group or Individual Members marks, while Admin retains review, audited override, finalization, and automated PDF/CSV reporting controls.
+Academic project management in engineering institutions involves coordinating students, faculty teachers, project guides, and administrators across multi-semester workflows. Traditional spreadsheet and paper-based processes cause fragmented records, misrouted project approvals, unbalanced guide workloads, and error-prone result compilation. **CollabX – Collaborative Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application engineered to centralize the complete academic project lifecycle. CollabX separates Academic Sessions from Study Years (1–4) and enforces strict role-based access control across Admin, Teacher/Class Teacher, Student, and Guide dashboards, including dual-mode Teacher/Guide switching. Students form class-scoped teams, select topics from an Admin-managed Project Idea Bank or submit custom proposals routed exclusively to their assigned Guide, log chronological meetings compiled into a single Consolidated Meeting Report PDF per group, and upload versioned deliverables. Assigned Guides monitor milestones and submit Entire Group or Individual Members marks, while Admin retains review, audited override, finalization, and automated PDF/CSV reporting controls.
 
 ---
 
@@ -33,7 +33,7 @@ Academic project work is a core component of undergraduate engineering curricula
 
 In traditional academic environments, this multi-month workflow is managed manually through spreadsheets, physical registers, email threads, and ad-hoc messaging groups. Class teachers maintain separate Excel sheets for student lists and group rosters; project ideas are submitted on paper or via generic forms; guide assignments are coordinated manually without automated capacity or domain balancing; meeting logs are maintained in individual word documents; and final marks are compiled manually across multiple faculty evaluators. This fragmented approach leads to data duplication, inconsistent tracking across academic sessions, delayed feedback, and high administrative overhead during result compilation.
 
-To address these challenges, a centralized, role-based web platform is required that unifies the entire academic project lifecycle into a single source of truth. **ProjX – Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application designed specifically for college project administration. ProjX structures institutional operations around distinct **Academic Sessions** (e.g., `2025-26`, `2026-27`) and **Study Years** (`1` to `4`), enforces strict role-based access control across **Admin**, **Teacher / Class Teacher**, **Student**, and **Guide** roles, and automates key deliverables including Consolidated Guide Allocation PDFs, Consolidated Group Meeting Report PDFs, and simplified Final Marks Report PDFs and CSV exports.
+To address these challenges, a centralized, role-based web platform is required that unifies the entire academic project lifecycle into a single source of truth. **CollabX – Collaborative Academic Project Management System** is a full-stack MERN (MongoDB, Express.js, React, Node.js) web application designed specifically for college project administration. CollabX structures institutional operations around distinct **Academic Sessions** (e.g., `2025-26`, `2026-27`) and **Study Years** (`1` to `4`), enforces strict role-based access control across **Admin**, **Teacher / Class Teacher**, **Student**, and **Guide** roles, and automates key deliverables including Consolidated Guide Allocation PDFs, Consolidated Group Meeting Report PDFs, and simplified Final Marks Report PDFs and CSV exports.
 
 ---
 
@@ -52,7 +52,7 @@ Academic departments coordinating minor and major student projects face several 
 
 ## 1.3 Purpose / Objective
 
-The primary objective of **ProjX** is to provide an end-to-end digital platform that streamlines academic project execution, monitoring, and evaluation for engineering institutions. Specifically, ProjX aims to achieve the following objectives:
+The primary objective of **CollabX** is to provide an end-to-end digital platform that streamlines academic project execution, monitoring, and evaluation for engineering institutions. Specifically, CollabX aims to achieve the following objectives:
 
 1. **Centralized Academic Project Management:** Consolidate all project data—sessions, classes, users, groups, ideas, meetings, progress, submissions, and marks—within a single MongoDB-backed system.
 2. **Role-Based Dashboards:** Deliver dedicated interfaces and authorization boundaries for Admin, Teacher (Class Teacher), Student, and Guide users, including dual-view switching for Teachers who also serve as Guides (`isAlsoGuide`).
@@ -69,7 +69,7 @@ The primary objective of **ProjX** is to provide an end-to-end digital platform 
 
 ## 1.4 Solution Approach
 
-ProjX models the complete academic project lifecycle as a structured, chronologically ordered pipeline enforced by backend controllers, Mongoose schemas, and role-based middleware:
+CollabX models the complete academic project lifecycle as a structured, chronologically ordered pipeline enforced by backend controllers, Mongoose schemas, and role-based middleware:
 
 ```
 Admin creates Academic Session
@@ -88,7 +88,7 @@ Admin creates Academic Session
 
 ### Handling Both Cases of Project Idea Submission
 
-ProjX explicitly supports both orderings of Project Idea submission and Guide assignment without losing submissions or notifying the wrong recipient (`backend/controllers/projectController.js` and `backend/controllers/guideController.js`):
+CollabX explicitly supports both orderings of Project Idea submission and Guide assignment without losing submissions or notifying the wrong recipient (`backend/controllers/projectController.js` and `backend/controllers/guideController.js`):
 
 1. **Case 1 – Project Idea Submitted Before Guide Assignment:**
    - A student group submits a project idea (`POST /api/projects/submit`). The group's `projectDetails` and `projectStatus: 'pending'` are saved immediately in the `Group` document.
@@ -105,7 +105,7 @@ If Admin later reassigns the group to a new Guide, the previous Guide immediatel
 
 ## 1.5 Scope of the Project
 
-ProjX defines strict functional boundaries for each of its four user roles (`backend/utils/accessControl.js` and `backend/middleware/roleMiddleware.js`):
+CollabX defines strict functional boundaries for each of its four user roles (`backend/utils/accessControl.js` and `backend/middleware/roleMiddleware.js`):
 
 ### 1. Admin
 - Full institutional oversight across Academic Sessions (`AcademicYear`), Study Years (`1–4`), Classes/Sections (`AcademicClass`), Faculty (`teacher`, `guide`), and Students (`student`).
@@ -131,9 +131,9 @@ ProjX defines strict functional boundaries for each of its four user roles (`bac
 
 ## 1.6 Existing System & Limitations
 
-In the traditional manual workflow, academic project coordination relies on disconnected spreadsheets, paper forms, and informal communication channels. Table 1.1 contrasts the existing manual system against the implemented ProjX system.
+In the traditional manual workflow, academic project coordination relies on disconnected spreadsheets, paper forms, and informal communication channels. Table 1.1 contrasts the existing manual system against the implemented CollabX system.
 
-| Functional Area | Existing Manual System | Proposed & Implemented ProjX System |
+| Functional Area | Existing Manual System | Proposed & Implemented CollabX System |
 |---|---|---|
 | **Student Management** | Maintained in separate class-wise Excel sheets; difficult to track enrollment duplicates, class transfers, or activation status. | Centralized `User` collection scoped by `AcademicYear` and `AcademicClass`; supports Excel/CSV bulk import with preview, duplicate detection, and class transfers. |
 | **Group Formation** | Students submit paper lists or Google Forms; teachers manually verify class/section eligibility and duplicate memberships. | Self-service group formation (`Group`) restricted to eligible classmates in the same academic session and class, preventing duplicate membership. |
@@ -151,7 +151,7 @@ In the traditional manual workflow, academic project coordination relies on disc
 
 ## 2.1 Proposed Methodology
 
-ProjX was developed following a structured, modular full-stack engineering methodology designed to ensure clean separation of concerns, strict role-based security, and reliable database persistence. The development lifecycle consisted of the following nine stages:
+CollabX was developed following a structured, modular full-stack engineering methodology designed to ensure clean separation of concerns, strict role-based security, and reliable database persistence. The development lifecycle consisted of the following nine stages:
 
 1. **Requirement Collection:** Functional requirements were gathered around real institutional workflows at IIST, covering Academic Session isolation, Study Year (`1–4`) separation, Class Teacher vs. Guide role separation, Project Idea Bank management, Guide Allocation, Consolidated Meeting Reports, and Milestone-based Evaluation with Admin override.
 2. **System Analysis:** Workflows were decomposed into four role-specific domains (Admin, Teacher, Student, Guide) and mapped to data boundaries. Edge cases—such as submitting a project idea prior to guide assignment, reassigning a guide mid-review, concurrent PDF regeneration, and preserving original Guide marks after Admin overrides—were analyzed prior to implementation.
@@ -176,14 +176,14 @@ When a user interacts with the React frontend in the browser:
 
 ## 2.2 Process Model Adopted
 
-ProjX adopted the **Iterative and Incremental Agile Software Development Model**.
+CollabX adopted the **Iterative and Incremental Agile Software Development Model**.
 
 ### Why Agile Was Selected
 - **Evolving Academic Workflows:** Institutional rules (such as removing Guide consent in favor of direct assignment, separating Teacher and Guide views, simplifying Project Idea Bank fields, and refining PDF report layouts) required rapid iteration without rewriting the entire system.
 - **Early Module Verification:** Delivering working vertical slices (Authentication → Academic Structure → Groups & Ideas → Guide Allocation → Meetings & Progress → Evaluations & Reports) enabled end-to-end verification after each increment.
 - **Reduced Integration Risk:** Continuous integration between React pages and Express/MongoDB endpoints prevented late-stage integration failures.
 
-### Iterative Development Phases Observed in ProjX
+### Iterative Development Phases Observed in CollabX
 1. **Core Foundation:** User authentication (`User`), role middleware, group formation (`Group`), basic meetings (`Meeting`), and initial evaluations (`Evaluation`).
 2. **Academic Structure & Role Separation:** Separation of `AcademicYear` and `AcademicClass`, Teacher class-scoping (`assignedClasses[]`), dual-role Teacher/Guide switching (`isAlsoGuide`), and `accessControl.js` centralization.
 3. **Idea Bank & Guide Allocation Automation:** Simplified 2-field `ProjectIdea` bank with Excel import, direct Guide assignment (removing pending consent delays), domain/capacity-aware auto-allocation (`auto-assign-preview` / `confirm`), and Consolidated Guide Allocation PDF (`GuideAllocationReport`).
@@ -195,9 +195,9 @@ ProjX adopted the **Iterative and Incremental Agile Software Development Model**
 
 ## 2.3 Planning and Scheduling
 
-Because exact calendar dates for earlier development sprints are not stored in the repository commit history, Table 2.1 presents a realistic **estimated** 16-week academic project schedule aligned with the actual modules implemented in ProjX. *(Exact calendar dates: Needs verification against college project diary.)*
+Because exact calendar dates for earlier development sprints are not stored in the repository commit history, Table 2.1 presents a realistic **estimated** 16-week academic project schedule aligned with the actual modules implemented in CollabX. *(Exact calendar dates: Needs verification against college project diary.)*
 
-| Phase | Activity / Module | Estimated Duration | Key Deliverables in ProjX |
+| Phase | Activity / Module | Estimated Duration | Key Deliverables in CollabX |
 |---|---|---|---|
 | **Phase 1** | Requirement Analysis & System Design | Weeks 1–2 *(Estimated)* | Role matrix (Admin, Teacher, Student, Guide), workflow definitions, UI/API planning |
 | **Phase 2** | Database Design | Week 3 *(Estimated)* | 14 Mongoose schemas (`User`, `AcademicYear`, `AcademicClass`, `Group`, `ProjectIdea`, `Meeting`, `Evaluation`, `GradeConfig`, etc.) |
@@ -233,7 +233,7 @@ Engineering institutions running multi-year student project programs require a u
 ## 3.2 Feasibility Study
 
 ### 3.2.1 Technical Feasibility
-ProjX is built entirely on proven, widely supported JavaScript/MERN technologies present in the repository:
+CollabX is built entirely on proven, widely supported JavaScript/MERN technologies present in the repository:
 - **Frontend:** React (`^18.3.1`), Vite (`^5.3.1`), React Router DOM (`^6.24.0`), Tailwind CSS (`^3.4.4`), Axios (`^1.7.2`), `date-fns`, `react-icons`, `react-hot-toast`, and `socket.io-client`.
 - **Backend:** Node.js with Express.js (`^4.19.2`), Mongoose (`^8.4.1`) for MongoDB ODM, and `cors` / `dotenv`.
 - **Authentication & Security:** JSON Web Tokens via `jsonwebtoken` (`^9.0.2`), password hashing via `bcryptjs` (`^2.4.3`), and custom login rate limiting (`rateLimitMiddleware.js`).
@@ -348,9 +348,9 @@ Table 3.1 lists the implemented functional requirements grouped by user role. An
 
 ## 4.1 Front-End Technology
 
-The ProjX frontend (`frontend/`) is a Single Page Application (SPA) built with modern React tooling:
+The CollabX frontend (`frontend/`) is a Single Page Application (SPA) built with modern React tooling:
 
-| Technology | Version (`package.json`) | Purpose & Usage in ProjX |
+| Technology | Version (`package.json`) | Purpose & Usage in CollabX |
 |---|---|---|
 | **React.js** | `^18.3.1` | Component-based UI library powering all role dashboards, forms, modals, and data tables. |
 | **Vite** | `^5.3.1` | Fast ES-module development server (`vite --host`) and production bundler (`vite build` outputting `frontend/dist/`). |
@@ -368,9 +368,9 @@ The ProjX frontend (`frontend/`) is a Single Page Application (SPA) built with m
 
 ## 4.2 Back-End Technology
 
-The ProjX backend (`backend/`) is a modular REST + WebSocket API server (`backend/server.js`):
+The CollabX backend (`backend/`) is a modular REST + WebSocket API server (`backend/server.js`):
 
-| Technology | Version (`package.json`) | Purpose & Usage in ProjX |
+| Technology | Version (`package.json`) | Purpose & Usage in CollabX |
 |---|---|---|
 | **Node.js** | v18+ (verified v22.18.0) | Server-side JavaScript runtime executing the Express API and PDF/Excel processors. |
 | **Express.js** | `^4.19.2` | Web framework mounting 14 modular route groups (`/api/auth`, `/api/groups`, `/api/projects`, `/api/guides`, `/api/meetings`, `/api/evaluations`, `/api/notifications`, `/api/chat`, `/api/admin`, `/api/teacher`, `/api/announcements`, `/api/progress`, `/api/submissions`, `/api/presentations`), global 404, and error handlers. |
@@ -389,7 +389,7 @@ The ProjX backend (`backend/`) is a modular REST + WebSocket API server (`backen
 
 ## 4.3 Database
 
-ProjX uses **MongoDB** (`projx_development` in local development) with **15 Mongoose models** under `backend/models/`. Unlike SQL foreign keys, MongoDB stores `ObjectId` references (`ref`) alongside embedded subdocuments for history and audit trails.
+CollabX uses **MongoDB** (`projx_development` in local development) with **15 Mongoose models** under `backend/models/`. Unlike SQL foreign keys, MongoDB stores `ObjectId` references (`ref`) alongside embedded subdocuments for history and audit trails.
 
 | Model | Purpose | Key Fields | Relationships & Associated Workflow |
 |---|---|---|---|
@@ -439,9 +439,9 @@ All backend endpoints are exposed under `/api/*` in `backend/server.js` and prot
 
 ## 5.1 Comparative Study of Results
 
-To evaluate the effectiveness of ProjX, the implemented platform is compared qualitatively against the traditional manual project management process across all core academic workflows. *(No fabricated runtime benchmarks are claimed; verification results are drawn strictly from executed backend regression suites and frontend production builds.)*
+To evaluate the effectiveness of CollabX, the implemented platform is compared qualitatively against the traditional manual project management process across all core academic workflows. *(No fabricated runtime benchmarks are claimed; verification results are drawn strictly from executed backend regression suites and frontend production builds.)*
 
-| Workflow Dimension | Traditional Manual Process | Implemented ProjX System | Observed Verification Outcome |
+| Workflow Dimension | Traditional Manual Process | Implemented CollabX System | Observed Verification Outcome |
 |---|---|---|---|
 | **Student Data Management** | Disconnected Excel files per section; manual checks for duplicate enrollment numbers or class transfers. | Centralized `User` records scoped by `AcademicYear` & `AcademicClass`, with `.xlsx`/`.csv` template preview import and transfer APIs. | Verified session isolation and duplicate-enrollment rejection in backend scripts. |
 | **Group Formation** | Paper forms; manual verification of classmate eligibility and group size. | Self-service `GroupFormation` filtering eligible classmates by session/class; blocks duplicate memberships. | Enforced at controller and database query levels (`groupController.js`). |
@@ -457,28 +457,28 @@ To evaluate the effectiveness of ProjX, the implemented platform is compared qua
 
 ### DFD Level 0 (Context Diagram)
 
-Level 0 illustrates the external entities (**Admin**, **Teacher**, **Student**, **Guide**) interacting with the centralized **ProjX System** and **MongoDB** data store.
+Level 0 illustrates the external entities (**Admin**, **Teacher**, **Student**, **Guide**) interacting with the centralized **CollabX System** and **MongoDB** data store.
 
 ```mermaid
 flowchart LR
-    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| ProjX(("0.0\nProjX Academic Project\nManagement System"))
-    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| ProjX
-    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| ProjX
-    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| ProjX
+    Admin["Admin"] -->|Session, Class, Faculty, Ideas, Guide Allocation, Overrides, Report Requests| CollabX(("0.0\nProjX Academic Project\nManagement System"))
+    Teacher["Teacher / Class Teacher"] -->|Student Registration, Bulk Import, Class Announcements| CollabX
+    Student["Student"] -->|Group Formation, Project Idea, Meetings, File Submissions| CollabX
+    Guide["Guide"] -->|Idea Reviews, Progress Updates, Meetings, Marks Entry| CollabX
 
-    ProjX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
-    ProjX -->|Class Rosters, Group Lists, Announcements| Teacher
-    ProjX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
-    ProjX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
+    CollabX -->|Dashboards, PDF Reports, CSV Exports, Audit Logs| Admin
+    CollabX -->|Class Rosters, Group Lists, Announcements| Teacher
+    CollabX -->|Consolidated Meeting PDF, Marks, Progress, Notifications| Student
+    CollabX -->|Assigned Groups, Pending Ideas, Submissions, Meeting PDF| Guide
 
-    ProjX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
+    CollabX <-->|Read / Write Collections & Audit Histories| DB[("MongoDB\nprojx_development")]
 ```
 
-**Explanation:** All four user roles authenticate via JWT and exchange structured JSON/multipart requests with the ProjX Express server. ProjX enforces role and ownership rules before persisting or querying documents in MongoDB and returning role-scoped views or Base64 PDFs.
+**Explanation:** All four user roles authenticate via JWT and exchange structured JSON/multipart requests with the CollabX Express server. CollabX enforces role and ownership rules before persisting or querying documents in MongoDB and returning role-scoped views or Base64 PDFs.
 
 ### DFD Level 1 (Detailed Diagram)
 
-Level 1 decomposes ProjX into its core functional processes and MongoDB collections.
+Level 1 decomposes CollabX into its core functional processes and MongoDB collections.
 
 ```mermaid
 flowchart TD
@@ -516,7 +516,7 @@ flowchart TD
 
 ## 5.3 User Interface Diagram
 
-Each role in ProjX accesses a dedicated navigation hierarchy enforced by `ProtectedRoute.jsx` and rendered via `Sidebar.jsx` and `PageLayout.jsx`.
+Each role in CollabX accesses a dedicated navigation hierarchy enforced by `ProtectedRoute.jsx` and rendered via `Sidebar.jsx` and `PageLayout.jsx`.
 
 ```mermaid
 flowchart TD
@@ -678,7 +678,7 @@ Seven existing screenshots are already present in `ScreenShots/` (`loginPage.png
 
 ## 6.1 Conclusion
 
-**ProjX – Academic Project Management System** successfully digitizes and unifies the end-to-end engineering project lifecycle for Indore Institute of Science & Technology (IIST), Indore. By replacing fragmented spreadsheets and manual paper logs with a role-based MERN stack platform, ProjX brings structure, accountability, and auditability to every stage of academic project administration.
+**CollabX – Collaborative Academic Project Management System** successfully digitizes and unifies the end-to-end engineering project lifecycle for Indore Institute of Science & Technology (IIST), Indore. By replacing fragmented spreadsheets and manual paper logs with a role-based MERN stack platform, CollabX brings structure, accountability, and auditability to every stage of academic project administration.
 
 Key achievements of the implemented system include:
 - **Strict Role-Based Access Control:** Clear separation between Admin, Class Teacher, Student, and Guide workflows—including dual-mode Teacher/Guide switching (`isAlsoGuide`)—ensures that Class Teachers cannot approve project ideas or evaluate groups unless explicitly assigned as a group's Guide.
@@ -691,7 +691,7 @@ Key achievements of the implemented system include:
 
 ## 6.2 Limitations / Constraints
 
-Based on direct inspection and verification of the ProjX codebase, the following confirmed limitations and constraints currently exist:
+Based on direct inspection and verification of the CollabX codebase, the following confirmed limitations and constraints currently exist:
 
 1. **Legacy Unmounted UI Components:** Two legacy frontend files (`frontend/src/pages/Guide/ConsentForms.jsx` and `frontend/src/pages/Teacher/TeacherReports.jsx`) remain in `frontend/src/pages/` from earlier workflow iterations, though they are not mounted in `App.jsx` active routes.
 2. **Presentation Placeholder in Group Details:** While `PresentationScheduler.jsx` and `PresentationScheduleView.jsx` implement full panel/slot scheduling, Tab 7 (`Presentation`) inside `frontend/src/pages/Admin/GroupDetails.jsx` currently displays a placeholder message rather than embedding the group's assigned presentation slot.
@@ -703,12 +703,12 @@ Based on direct inspection and verification of the ProjX codebase, the following
 
 ## 6.3 Future Work
 
-Building upon the current ProjX architecture, realistic future enhancements (distinct from already implemented features) include:
+Building upon the current CollabX architecture, realistic future enhancements (distinct from already implemented features) include:
 
 1. **Advanced Analytics & Visual Dashboards:** Add interactive charts (e.g., milestone completion trends, department-wise grade distributions, and guide workload heatmaps) using lightweight charting libraries.
 2. **Constraint-Based Guide Allocation Optimization:** Extend the current domain/capacity matching (`auto-assign-preview`) with student preference rankings or multi-criteria optimization.
 3. **Native / Cross-Platform Mobile Application:** Develop a React Native or Progressive Web App (PWA) mobile companion for instant meeting logging and push notifications.
-4. **Institutional ERP & Single Sign-On (SSO) Integration:** Integrate ProjX with IIST / RGPV institutional ERP databases for automated student/faculty synchronization and OAuth2/SSO authentication.
+4. **Institutional ERP & Single Sign-On (SSO) Integration:** Integrate CollabX with IIST / RGPV institutional ERP databases for automated student/faculty synchronization and OAuth2/SSO authentication.
 5. **Automated Plagiarism / Idea Similarity Detection:** Add similarity checking against historical `ProjectIdea` and `Group.projectDetails` records across past Academic Sessions to flag duplicate project topics.
 6. **Group Details Presentation Slot Integration:** Connect Tab 7 of `GroupDetails.jsx` directly to published `PresentationSchedule` slots for that group.
 

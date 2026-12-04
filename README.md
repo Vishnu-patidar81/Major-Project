@@ -1,4 +1,4 @@
-# ProjX — Minor Project Management System
+# CollabX – Collaborative Academic Project Management System
 
 A full-stack MERN application for managing minor projects with role-based access for **Students**, **Guides**, and **Admins**.
 
@@ -7,7 +7,7 @@ A full-stack MERN application for managing minor projects with role-based access
 ## 🗂 Project Structure
 
 ```
-projx-root/
+collabx-root/
 ├── backend/          # Express + MongoDB API
 └── frontend/         # React + Vite + Tailwind UI
 ```

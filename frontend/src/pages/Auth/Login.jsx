@@ -86,10 +86,10 @@ export default function Login() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl shadow-lg mb-3 sm:mb-4">
-            <span className="text-primary-700 font-bold text-lg sm:text-xl">PX</span>
+            <span className="text-primary-700 font-bold text-lg sm:text-xl">CX</span>
           </div>
-          <h1 className="text-white text-2xl font-bold">ProjX</h1>
-          <p className="text-primary-200 text-xs sm:text-sm mt-1">Academic Project Management System</p>
+          <h1 className="text-white text-2xl font-bold">CollabX</h1>
+          <p className="text-primary-200 text-xs sm:text-sm mt-1">Collaborative Academic Project Management System</p>
         </div>
 
         <div className="bg-white rounded-2xl shadow-xl p-5 sm:p-8">
